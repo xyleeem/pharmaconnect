@@ -14,18 +14,30 @@
                 </div>
             {% endif %}
 
-            <form method="post" action="{{ path('app_login') }}">
+            <form method="post">
                 <div class="mb-3">
                     <label for="username" class="form-label">Email</label>
-                    <input type="text" id="username" name="_username"
-                           value="{{ last_username }}" class="form-control" required>
+                    <input type="email"
+                           value="{{ last_username }}"
+                           name="_username"
+                           id="username"
+                           class="form-control"
+                           autocomplete="email"
+                           required
+                           autofocus>
                 </div>
+
                 <div class="mb-3">
                     <label for="password" class="form-label">Mot de passe</label>
-                    <input type="password" id="password" name="_password"
-                           class="form-control" required>
+                    <input type="password"
+                           name="_password"
+                           id="password"
+                           class="form-control"
+                           autocomplete="current-password"
+                           required>
                 </div>
-                <button type="submit" class="btn btn-primary">Se connecter</button>
+
+                <button class="btn btn-primary" type="submit">Se connecter</button>
             </form>
         </div>
     </div>
