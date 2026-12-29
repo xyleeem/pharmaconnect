@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes commandes - PharmaConnect{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Mes commandes</h1>
+
+    {% for c in commandes %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Commande #{{ c.id }} — {{ c.dateCommande|date('d/m/Y H:i') }}</span>
+                <span class="badge bg-secondary">{{ c.statut }}</span>
+            </div>
+            <div class="card-body">
+                <p><strong>Total :</strong> {{ c.total|number_format(2, '.', ' ') }} DT</p>
+                <ul>
+                    {% for ligne in c.ligneCommandes %}
+                        <li>{{ ligne.medicament.nom }} × {{ ligne.quantite }} = {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, '.', ' ') }} DT</li>
+                    {% else %}
+                        <li>Aucune ligne.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    {% else %}
+        <p>Aucune commande trouvée.</p>
+    {% endfor %}
+</div>
+{% endblock %}
