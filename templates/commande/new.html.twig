@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle commande - PharmaConnect{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Créer une nouvelle commande</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <p class="text-muted">
+                        Sélectionnez un client pour créer une commande.
+                    </p>
+
+                    {{ form_start(form) }}
+
+                        {{ form_row(form.client) }}
+
+                        {{ form_row(form.statut) }}
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{{ path('app_commande_index') }}"
+                               class="btn btn-secondary">
+                                Retour
+                            </a>
+
+                            <button type="submit" class="btn btn-success">
+                                Enregistrer
+                            </button>
+                        </div>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

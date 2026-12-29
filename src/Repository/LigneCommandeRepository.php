@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Commande;
 use App\Entity\LigneCommande;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -16,28 +17,18 @@ class LigneCommandeRepository extends ServiceEntityRepository
         parent::__construct($registry, LigneCommande::class);
     }
 
-//    /**
-//     * @return LigneCommande[] Returns an array of LigneCommande objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('l.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    /**
+     * Calculate the total amount of an order from its order lines.
+     */
+    public function calculateOrderTotal(Commande $commande): float
+    {
+        $result = $this->createQueryBuilder('l')
+            ->select('SUM(l.quantite * l.prixUnitaire)')
+            ->where('l.commande = :commande')
+            ->setParameter('commande', $commande)
+            ->getQuery()
+            ->getSingleScalarResult();
 
-//    public function findOneBySomeField($value): ?LigneCommande
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+        return round((float) ($result ?? 0), 2);
+    }
 }

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+{% block title %}Ligne de commande{% endblock %}
+{% block body %}
+<div class="container mt-4">
+    <h1>Ligne de commande #{{ ligne_commande.id }}</h1>
+    <table class="table">
+        <tr><th>Commande</th><td>#{{ ligne_commande.commande ? ligne_commande.commande.id : '' }}</td></tr>
+        <tr><th>Médicament</th><td>{{ ligne_commande.medicament ? ligne_commande.medicament.nom : '' }}</td></tr>
+        <tr><th>Quantité</th><td>{{ ligne_commande.quantite }}</td></tr>
+        <tr><th>Prix unitaire</th><td>{{ ligne_commande.prixUnitaire }}</td></tr>
+    </table>
+    <a href="{{ path('app_ligne_commande_index') }}" class="btn btn-secondary">Retour</a>
+</div>
+{% endblock %}

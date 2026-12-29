@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la commande - PharmaConnect{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">
+                Détails de la commande #{{ commande.id }}
+            </h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="mb-3">Informations générales</h5>
+
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th>ID</th>
+                        <td>{{ commande.id }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Client</th>
+                        <td>
+                            {{ commande.client ? commande.client.email : 'Non défini' }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Date de commande</th>
+                        <td>
+                            {{ commande.dateCommande ? commande.dateCommande|date('d/m/Y H:i') : '' }}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Statut</th>
+                        <td>
+                            {% if commande.statut == 'Validée' %}
+                                <span class="badge bg-success">Validée</span>
+                            {% elseif commande.statut == 'Refusée' %}
+                                <span class="badge bg-danger">Refusée</span>
+                            {% elseif commande.statut == 'En attente' %}
+                                <span class="badge bg-warning text-dark">En attente</span>
+                            {% elseif commande.statut == 'Livrée' %}
+                                <span class="badge bg-primary">Livrée</span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ commande.statut }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Total</th>
+                        <td>
+                            {{ commande.total|number_format(2, '.', ' ') }} DT
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h5 class="mt-4 mb-3">Médicaments commandés</h5>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Médicament</th>
+                            <th>Quantité</th>
+                            <th>Prix unitaire</th>
+                            <th>Sous-total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for ligne in commande.ligneCommandes %}
+                            <tr>
+                                <td>{{ ligne.medicament.nom }}</td>
+                                <td>{{ ligne.quantite }}</td>
+                                <td>
+                                    {{ ligne.prixUnitaire|number_format(2, '.', ' ') }} DT
+                                </td>
+                                <td>
+                                    {{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, '.', ' ') }} DT
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    Aucun médicament associé à cette commande.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex gap-2 mt-4">
+
+                <a href="{{ path('app_commande_index') }}"
+                   class="btn btn-secondary">
+                    Retour
+                </a>
+
+                <a href="{{ path('app_commande_edit', {'id': commande.id}) }}"
+                   class="btn btn-warning">
+                    Modifier
+                </a>
+
+                {{ include('commande/_delete_form.html.twig') }}
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}
