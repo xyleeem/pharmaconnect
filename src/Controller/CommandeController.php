@@ -129,4 +129,45 @@ final class CommandeController extends AbstractController
             Response::HTTP_SEE_OTHER
         );
     }
+        #[Route('/{id}/validate', name: 'app_commande_validate', methods: ['POST'])]
+    public function validate(Request $request, Commande $commande, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('validate' . $commande->getId(), $request->getPayload()->getString('_token'))) {
+            $commande->setStatut('Validée');
+            $em->flush();
+            $this->addFlash('success', 'Commande validée');
+        }
+        return $this->redirectToRoute('app_commande_index');
+    }
+
+    #[Route('/{id}/refuse', name: 'app_commande_refuse', methods: ['POST'])]
+    public function refuse(Request $request, Commande $commande, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('refuse' . $commande->getId(), $request->getPayload()->getString('_token'))) {
+            $commande->setStatut('Refusée');
+            $em->flush();
+            $this->addFlash('warning', 'Commande refusée');
+        }
+        return $this->redirectToRoute('app_commande_index');
+    }
+
+    #[Route('/{id}/expedier', name: 'app_commande_expedier', methods: ['POST'])]
+    public function expedier(Request $request, Commande $commande, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('expedier' . $commande->getId(), $request->getPayload()->getString('_token'))) {
+            $commande->setStatut('Expédiée');
+            $em->flush();
+        }
+        return $this->redirectToRoute('app_commande_index');
+    }
+
+    #[Route('/{id}/livrer', name: 'app_commande_livrer', methods: ['POST'])]
+    public function livrer(Request $request, Commande $commande, EntityManagerInterface $em): Response
+    {
+        if ($this->isCsrfTokenValid('livrer' . $commande->getId(), $request->getPayload()->getString('_token'))) {
+            $commande->setStatut('Livrée');
+            $em->flush();
+        }
+        return $this->redirectToRoute('app_commande_index');
+    }
 }
