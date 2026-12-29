@@ -39,5 +39,8 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_admin_medicament_new') }}">Create new</a>
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">← Retour au tableau de bord</a>
+        <a href="{{ path('app_admin_medicament_new') }}" class="btn btn-primary">+ Créer un médicament</a>
+    </div>
 {% endblock %}

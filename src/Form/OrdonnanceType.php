@@ -22,9 +22,10 @@ class OrdonnanceType extends AbstractType
             ])
             ->add('dateDepot')
             ->add('statut')
-            ->add('patient', EntityType::class, [
+            ->add('client', EntityType::class, [
                 'class' => User::class,
                 'choice_label' => 'email',
+                'label' => 'Client',
             ]);
     }
 

@@ -5,7 +5,15 @@
 {% block body %}
 <div class="container mt-4">
     <h1 class="mb-4">Tableau de bord</h1>
-    
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a href="{{ path('app_admin_categorie_index') }}" class="btn btn-primary">Catégories</a>
+        <a href="{{ path('app_admin_medicament_index') }}" class="btn btn-info text-white">Médicaments</a>
+        <a href="{{ path('app_admin_user_index') }}" class="btn btn-secondary">Utilisateurs</a>
+        <a href="{{ path('app_commande_index') }}" class="btn btn-success">Commandes</a>
+        <a href="{{ path('app_ligne_commande_index') }}" class="btn btn-dark">Lignes de commande</a>
+        <a href="{{ path('app_ordonnance_index') }}" class="btn btn-warning">Ordonnances</a>
+        <a href="{{ path('app_reclamation_index') }}" class="btn btn-danger">Réclamations</a>
+    </div>
     <div class="row mb-4">
         <div class="col-md-3">
             <div class="card text-white bg-primary">

@@ -3,21 +3,44 @@
 {% block title %}Mes ordonnances{% endblock %}
 
 {% block body %}
-<div class="container mt-5">
+<div class="container mt-4">
     <h1>Mes ordonnances</h1>
-    <a href="{{ path('client_ordonnance_new') }}" class="btn btn-primary mb-3">+ Déposer</a>
 
-    {% for o in ordonnances %}
-        <div class="card mb-2">
-            <div class="card-body">
-                #{{ o.id }} — {{ o.dateDepot|date('d/m/Y') }} — <span class="badge bg-secondary">{{ o.statut }}</span>
-                {% if o.fichier %}
-                    — <a href="/uploads/ordonnances/{{ o.fichier }}" target="_blank">Voir le fichier</a>
-                {% endif %}
-            </div>
-        </div>
+    <div class="mb-3">
+        <a href="{{ path('client_ordonnance_new') }}" class="btn btn-primary">+ Déposer une ordonnance</a>
+    </div>
+
+    {% if ordonnances is empty %}
+        <div class="alert alert-info">Aucune ordonnance déposée.</div>
     {% else %}
-        <p>Aucune ordonnance.</p>
-    {% endfor %}
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Date dépôt</th>
+                    <th>Statut</th>
+                    <th>Fichier</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ordonnance in ordonnances %}
+                    <tr>
+                        <td>{{ ordonnance.dateDepot ? ordonnance.dateDepot|date('d/m/Y H:i') : '-' }}</td>
+                        <td>
+                            <span class="badge bg-secondary">{{ ordonnance.statut }}</span>
+                        </td>
+                        <td>
+                            {% if ordonnance.fichier %}
+                                <a href="{{ asset('uploads/ordonnances/' ~ ordonnance.fichier) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    Voir le fichier
+                                </a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
 </div>
 {% endblock %}

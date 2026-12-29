@@ -50,7 +50,7 @@ final class OrdonnanceController extends AbstractController
     public function list(EntityManagerInterface $em): Response
     {
         $ordonnances = $em->getRepository(Ordonnance::class)->findBy(
-            ['patient' => $this->getUser()],
+            ['client' => $this->getUser()],
             ['dateDepot' => 'DESC']
         );
         return $this->render('client/ordonnance/list.html.twig', [
