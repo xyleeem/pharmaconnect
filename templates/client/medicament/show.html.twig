@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ medicament.nom }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <a href="{{ path('client_medicament_index') }}" class="btn btn-outline-secondary mb-3">
+        ← Retour au catalogue
+    </a>
+
+    <div class="row">
+        <div class="col-md-5">
+            {% if medicament.image %}
+                <img src="{{ asset('uploads/medicaments/' ~ medicament.image) }}"
+                     class="img-fluid rounded shadow-sm" alt="{{ medicament.nom }}">
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            <h1>{{ medicament.nom }}</h1>
+            <p class="text-muted">{{ medicament.categorie.nom }}</p>
+            <p>{{ medicament.description }}</p>
+            <h3 class="text-primary">{{ medicament.prix|number_format(2, ',', ' ') }} DT</h3>
+            <p>Stock disponible : {{ medicament.quantiteStock }}</p>
+
+            <a href="{{ path('cart_add', {id: medicament.id}) }}" class="btn btn-primary">
+                Ajouter au panier
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

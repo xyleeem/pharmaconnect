@@ -16,6 +16,25 @@ class MedicamentRepository extends ServiceEntityRepository
         parent::__construct($registry, Medicament::class);
     }
 
+    public function findBySearch(?string $search, ?int $categorieId): array
+    {
+        $qb = $this->createQueryBuilder('m')
+            ->leftJoin('m.categorie', 'c')
+            ->addSelect('c')
+            ->orderBy('m.nom', 'ASC');
+
+        if ($search) {
+            $qb->andWhere('m.nom LIKE :s OR m.description LIKE :s')
+            ->setParameter('s', '%' . $search . '%');
+        }
+        if ($categorieId) {
+            $qb->andWhere('c.id = :c')
+            ->setParameter('c', $categorieId);
+        }
+
+        return $qb->getQuery()->getResult();
+    }
+
 //    /**
 //     * @return Medicament[] Returns an array of Medicament objects
 //     */

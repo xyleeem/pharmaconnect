@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}PharmaConnect{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <h1>Bienvenue sur PharmaConnect</h1>
+        <p>Connectez-vous pour commander vos médicaments.</p>
+        <a href="{{ path('app_login') }}" class="btn btn-primary">Connexion</a>
+    </div>
+{% endblock %}
