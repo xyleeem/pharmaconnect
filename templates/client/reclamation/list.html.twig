@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes réclamations{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Mes réclamations</h1>
+    <a href="{{ path('client_reclamation_new') }}" class="btn btn-primary mb-3">+ Nouvelle</a>
+
+    {% for r in reclamations %}
+        <div class="card mb-2">
+            <div class="card-body">
+                <strong>{{ r.sujet }}</strong> — {{ r.dateReclamation|date('d/m/Y') }} — <span class="badge bg-secondary">{{ r.statut }}</span>
+                <p>{{ r.description }}</p>
+            </div>
+        </div>
+    {% else %}
+        <p>Aucune réclamation.</p>
+    {% endfor %}
+</div>
+{% endblock %}

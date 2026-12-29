@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes ordonnances{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Mes ordonnances</h1>
+    <a href="{{ path('client_ordonnance_new') }}" class="btn btn-primary mb-3">+ Déposer</a>
+
+    {% for o in ordonnances %}
+        <div class="card mb-2">
+            <div class="card-body">
+                #{{ o.id }} — {{ o.dateDepot|date('d/m/Y') }} — <span class="badge bg-secondary">{{ o.statut }}</span>
+                {% if o.fichier %}
+                    — <a href="/uploads/ordonnances/{{ o.fichier }}" target="_blank">Voir le fichier</a>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <p>Aucune ordonnance.</p>
+    {% endfor %}
+</div>
+{% endblock %}
